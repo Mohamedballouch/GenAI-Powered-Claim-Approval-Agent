@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Artifacts
+artifacts/model/*.joblib
+artifacts/reports/
+artifacts/prompts/
+artifacts/samples/
+# Data
+data/processed/
+data/raw/*.xlsx
+*.xlsx
+
+# Personal / assignment files
+*.pdf
+*.docx
+
+# OS
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Test cache
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp

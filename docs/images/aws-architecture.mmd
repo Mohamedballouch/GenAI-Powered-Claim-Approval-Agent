@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph "CI / CD"
+        GH["GitHub Actions\ntest · package · deploy"]
+    end
+
+    subgraph "API Layer"
+        APIGW["API Gateway\nHTTPS · throttling · auth"]
+        LMB["AWS Lambda\nOrchestration\n(thin — no ML deps)"]
+    end
+
+    subgraph "ML Layer"
+        SME["SageMaker\nReal-time Endpoint\n(sklearn model)"]
+        SM["SageMaker\nTraining jobs +\nModel registry"]
+        S3M[("S3\nModel artifacts\n+ prompt versions")]
+    end
+
+    subgraph "LLM Layer"
+        BR["Amazon Bedrock\nor external API"]
+    end
+
+    subgraph "Data Layer"
+        S3D[("S3\nRaw + processed\ndata")]
+    end
+
+    subgraph "Observability"
+        CW["CloudWatch\nMetrics · Logs\nTracing · Alerts"]
+    end
+
+    GH --> LMB
+    GH --> SME
+    GH --> SM
+    APIGW --> LMB
+    LMB --> SME
+    LMB --> BR
+    LMB --> CW
+    SME --> S3M
+    SM --> S3M
+    SM --> S3D
+
+    style GH fill:#1e293b,stroke:#60a5fa,color:#e2e4ed
+    style LMB fill:#1e293b,stroke:#34d399,color:#e2e4ed
+    style SME fill:#1e293b,stroke:#34d399,color:#e2e4ed
+    style BR fill:#1e293b,stroke:#a78bfa,color:#e2e4ed
+    style S3M fill:#1e293b,stroke:#fb923c,color:#e2e4ed
+    style CW fill:#1e293b,stroke:#f87171,color:#e2e4ed

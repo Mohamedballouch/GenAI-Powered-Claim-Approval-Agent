@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph Input
+        A["📋 Raw Claim\nStructured fields +\nmultilingual narrative"]
+    end
+
+    subgraph "Stage 1 — LLM Enrichment"
+        B["🤖 LLM Enrich\n6 derived features:\nsentiment · detail · fraud\nconsistency · urgency · evidence"]
+    end
+
+    subgraph "Stage 2 — ML Prediction"
+        C["📊 Hybrid Model\nLogistic Regression\n15 numeric + 6 enrichment\n7 categorical + TF-IDF text"]
+    end
+
+    subgraph "Stage 3 — LLM Explanation"
+        D["💬 Grounded Explain\nPersona-specific:\n👤 Customer\n🔍 Claims Adjuster"]
+    end
+
+    subgraph Output
+        E["📄 Decision Package\nprediction + confidence\ntop factors + explanation\nnext steps"]
+    end
+
+    A --> B --> C --> D --> E
+
+    style A fill:#1e293b,stroke:#60a5fa,color:#e2e4ed
+    style B fill:#1e293b,stroke:#a78bfa,color:#e2e4ed
+    style C fill:#1e293b,stroke:#34d399,color:#e2e4ed
+    style D fill:#1e293b,stroke:#fb923c,color:#e2e4ed
+    style E fill:#1e293b,stroke:#22d3ee,color:#e2e4ed

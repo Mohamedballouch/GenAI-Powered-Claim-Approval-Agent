@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph "Normal Mode"
+        direction LR
+        N1["LLM Enrich ✓"] --> N2["ML Predict ✓"] --> N3["LLM Explain ✓"]
+    end
+
+    subgraph "No LLM Credentials"
+        direction LR
+        D1["Neutral defaults\n0.5 for all 6 features"] --> D2["ML Predict ✓"] --> D3["503 — LLM\nnot configured"]
+    end
+
+    subgraph "No Trained Model"
+        direction LR
+        M1["LLM Enrich ✓"] --> M2["503 — Model\nnot loaded"] --> M3["LLM Explain ✓"]
+    end
+
+    style N1 fill:#064e3b,stroke:#34d399,color:#e2e4ed
+    style N2 fill:#064e3b,stroke:#34d399,color:#e2e4ed
+    style N3 fill:#064e3b,stroke:#34d399,color:#e2e4ed
+    style D1 fill:#78350f,stroke:#fb923c,color:#e2e4ed
+    style D2 fill:#064e3b,stroke:#34d399,color:#e2e4ed
+    style D3 fill:#7f1d1d,stroke:#f87171,color:#e2e4ed
+    style M1 fill:#064e3b,stroke:#34d399,color:#e2e4ed
+    style M2 fill:#7f1d1d,stroke:#f87171,color:#e2e4ed
+    style M3 fill:#064e3b,stroke:#34d399,color:#e2e4ed

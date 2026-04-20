@@ -1,0 +1,20 @@
+flowchart TB
+    Client(["🌐 Client"])
+
+    Client --> H["GET /health"]
+    Client --> P["POST /predict"]
+    Client --> X["POST /explain"]
+    Client --> PX["POST /predict-and-explain"]
+    Client --> EN["POST /enrich"]
+    Client --> FP["POST /enrich-predict-explain"]
+    Client --> SY["POST /generate-synthetic"]
+
+    subgraph "Full Pipeline"
+        FP --> EN2["LLM Enrich"] --> P2["ML Predict"] --> X2["LLM Explain"]
+    end
+
+    style Client fill:#0f1117,stroke:#6c63ff,color:#e2e4ed
+    style FP fill:#1e293b,stroke:#fb923c,color:#e2e4ed
+    style EN2 fill:#1e293b,stroke:#a78bfa,color:#e2e4ed
+    style P2 fill:#1e293b,stroke:#34d399,color:#e2e4ed
+    style X2 fill:#1e293b,stroke:#fb923c,color:#e2e4ed

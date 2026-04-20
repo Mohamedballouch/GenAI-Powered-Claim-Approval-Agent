@@ -1,0 +1,37 @@
+{
+  "numeric": [
+    "excessFee",
+    "rrp",
+    "balanceRRP",
+    "oldBalanceRRP",
+    "turnOnOff",
+    "touchScreen",
+    "frontCamera",
+    "backCamera",
+    "audio",
+    "mic",
+    "buttons",
+    "connection",
+    "charging",
+    "policy_duration_days",
+    "days_purchase_to_policy"
+  ],
+  "enrichment": [
+    "narrative_sentiment",
+    "narrative_detail_score",
+    "fraud_risk_score",
+    "claim_consistency_score",
+    "urgency_score",
+    "evidence_completeness"
+  ],
+  "categorical": [
+    "coverage",
+    "productCode",
+    "policyStatus",
+    "deviceType",
+    "channel",
+    "claimType",
+    "country"
+  ],
+  "text": "issueDesc"
+}
