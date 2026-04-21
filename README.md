@@ -1,6 +1,5 @@
 # GenAI-Powered Claim Approval Agent
 
-A take-home prototype for the **bolttech Senior GenAI / ML Engineer** case study.
 
 This repository implements an **AI-assisted claim decision support system** that predicts insurance claim outcomes from structured claim data and multilingual claim narratives, uses Generative AI to **enrich claims with derived features** and produce **grounded, persona-specific explanations** for different stakeholders.
 
